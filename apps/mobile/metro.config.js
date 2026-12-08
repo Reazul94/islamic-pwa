@@ -22,6 +22,7 @@ config.resolver.nodeModulesPaths = [
 config.resolver.extraNodeModules = {
   '@islamic/core': path.resolve(workspaceRoot, 'packages/core'),
   '@islamic/localization': path.resolve(workspaceRoot, 'packages/localization'),
+  '@islamic/data': path.resolve(workspaceRoot, 'packages/data'),
   'adhan': path.resolve(workspaceRoot, 'node_modules/adhan'),
 };
 

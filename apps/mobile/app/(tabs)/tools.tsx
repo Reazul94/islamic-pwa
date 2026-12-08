@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
 import { Magnetometer } from 'expo-sensors';
 import * as Location from 'expo-location';
+import { Ionicons } from '@expo/vector-icons';
 import { calculateQiblaBearing, calculateDistanceToKaabaKm, calculateZakat } from '@islamic/core';
 
 export default function ToolsTab() {
+  const router = useRouter();
   const [coords, setCoords] = useState({ latitude: 23.8103, longitude: 90.4125, city: 'Dhaka (Default)' });
   const [heading, setHeading] = useState(0);
   const [sensorAvailable, setSensorAvailable] = useState(true);
@@ -14,11 +17,15 @@ export default function ToolsTab() {
     Magnetometer.isAvailableAsync().then((available) => {
       setSensorAvailable(available);
       if (available) {
-        Magnetometer.setUpdateInterval(120);
+        Magnetometer.setUpdateInterval(100);
         sub = Magnetometer.addListener((data) => {
-          let angle = Math.atan2(data.y, data.x) * (180 / Math.PI);
+          // Portrait compass heading: atan2(y, x) adjusted by 90 deg
+          let angle = Math.atan2(data.y, data.x) * (180 / Math.PI) - 90;
           angle = (angle + 360) % 360;
-          setHeading(Math.round(angle));
+          setHeading((prev) => {
+            const diff = ((angle - prev + 540) % 360) - 180;
+            return Math.round((prev + diff * 0.25 + 360) % 360);
+          });
         });
       }
     });
@@ -47,7 +54,7 @@ export default function ToolsTab() {
   const needleRotation = (qiblaBearing - heading + 360) % 360;
   const isAligned = needleRotation <= 6 || needleRotation >= 354;
 
-  const sampleZakat = calculateZakat({ cash: 100000, silverPricePerGram: 100, nisabStandard: 'silver' });
+  const sampleZakat = calculateZakat({ cash: 100000, silverPricePerGram: 150, nisabStandard: 'silver' });
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -69,7 +76,6 @@ export default function ToolsTab() {
             <Text style={[styles.cardinal, styles.cardinalS]}>S</Text>
             <Text style={[styles.cardinal, styles.cardinalW]}>W</Text>
 
-            {/* Rotating Qibla Needle */}
             <View style={[styles.needleContainer, { transform: [{ rotate: `${needleRotation}deg` }] }]}>
               <View style={styles.needleTip} />
               <View style={styles.kaabaDot}>
@@ -90,25 +96,64 @@ export default function ToolsTab() {
         </Text>
         <Text style={styles.desc}>
           Distance to Kaaba: {distanceKm.toLocaleString()} km
-          {!sensorAvailable ? ' • Magnetometer unavailable on this device' : ''}
+          {!sensorAvailable ? ' • Magnetometer unavailable' : ''}
         </Text>
+
+        {/* Manual Calibration / Test Rotation Controls */}
+        <View style={styles.calRow}>
+          <TouchableOpacity
+            onPress={() => setHeading((h) => (h - 15 + 360) % 360)}
+            style={styles.calBtn}
+          >
+            <Text style={styles.calBtnText}>-15°</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => setHeading(Math.round(qiblaBearing))} style={styles.calBtn}>
+            <Text style={styles.calBtnText}>Align</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => setHeading((h) => (h + 15) % 360)} style={styles.calBtn}>
+            <Text style={styles.calBtnText}>+15°</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
-      {/* Zakat Card */}
-      <View style={styles.card}>
-        <Text style={styles.badge}>ZAKAT ENGINE (@islamic/core)</Text>
+      {/* Interactive Tool Links */}
+      <TouchableOpacity onPress={() => router.push('/zakat' as any)} style={styles.card}>
+        <View style={styles.rowBetween}>
+          <Text style={styles.badge}>ZAKAT CALCULATOR</Text>
+          <Ionicons name="chevron-forward" size={18} color="#059669" />
+        </View>
         <Text style={styles.title}>2.5% Nisab Calculator</Text>
-        <Text style={styles.desc}>
-          Sample Silver Nisab: {sampleZakat.nisabThreshold.toLocaleString()} • Eligible:{' '}
-          {sampleZakat.isEligible ? 'Yes' : 'No'}
+        <Text style={styles.descLeft}>
+          Tap to open • Silver Nisab: ৳ {sampleZakat.nisabThreshold.toLocaleString()}
         </Text>
-      </View>
+      </TouchableOpacity>
 
-      <View style={styles.card}>
-        <Text style={styles.badge}>PILGRIMAGE & CALENDAR</Text>
-        <Text style={styles.title}>Hajj, Umrah & Islamic Events</Text>
-        <Text style={styles.desc}>Offline step-by-step checklists and Hijri calendar milestones.</Text>
-      </View>
+      <TouchableOpacity onPress={() => router.push('/ramadan' as any)} style={styles.card}>
+        <View style={styles.rowBetween}>
+          <Text style={styles.badge}>RAMADAN MANAGER</Text>
+          <Ionicons name="chevron-forward" size={18} color="#059669" />
+        </View>
+        <Text style={styles.title}>Suhoor, Iftar & 30-Day Tracker</Text>
+        <Text style={styles.descLeft}>Tap to open offline fasting tracker & prayer times</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity onPress={() => router.push('/hajj' as any)} style={styles.card}>
+        <View style={styles.rowBetween}>
+          <Text style={styles.badge}>HAJJ & UMRAH GUIDE</Text>
+          <Ionicons name="chevron-forward" size={18} color="#059669" />
+        </View>
+        <Text style={styles.title}>Step-by-Step Pilgrimage Checklist</Text>
+        <Text style={styles.descLeft}>Tap to open Talbiyah & interactive steps</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity onPress={() => router.push('/calendar' as any)} style={styles.card}>
+        <View style={styles.rowBetween}>
+          <Text style={styles.badge}>ISLAMIC CALENDAR</Text>
+          <Ionicons name="chevron-forward" size={18} color="#059669" />
+        </View>
+        <Text style={styles.title}>Hijri, Bengali & Important Days</Text>
+        <Text style={styles.descLeft}>Tap to view moon-sighting adjustments & events</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }
@@ -171,7 +216,11 @@ const styles = StyleSheet.create({
   badge: { fontSize: 10, fontWeight: '800', color: '#059669', letterSpacing: 0.8 },
   bigVal: { fontSize: 28, fontWeight: '900', color: '#065f46' },
   statusMsg: { fontSize: 12, fontWeight: '700', color: '#059669', textAlign: 'center' },
+  calRow: { flexDirection: 'row', gap: 8, marginTop: 4 },
+  calBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 10, backgroundColor: '#f1f5f9', borderWidth: 1, borderColor: '#cbd5e1' },
+  calBtnText: { fontSize: 11, fontWeight: '800', color: '#334155' },
   card: { backgroundColor: '#ffffff', borderRadius: 22, padding: 18, borderWidth: 1, borderColor: '#e2e8f0', gap: 6 },
   title: { fontSize: 16, fontWeight: '800', color: '#0f172a' },
   desc: { fontSize: 12, color: '#64748b', textAlign: 'center', lineHeight: 18 },
+  descLeft: { fontSize: 12, color: '#64748b', lineHeight: 18 },
 });
