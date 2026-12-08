@@ -1,0 +1,17 @@
+[
+  { "id": "morning-azkar", "titleEn": "Morning Azkar", "titleBn": "সকালের যিকির", "titleAr": "أذكار الصباح", "icon": "Sun" },
+  { "id": "evening-azkar", "titleEn": "Evening Azkar", "titleBn": "সন্ধ্যার যিকির", "titleAr": "أذكار المساء", "icon": "Moon" },
+  { "id": "before-sleep", "titleEn": "Before Sleeping", "titleBn": "ঘুমানোর আগে", "titleAr": "أذكار النوم", "icon": "BedDouble" },
+  { "id": "waking-up", "titleEn": "After Waking Up", "titleBn": "ঘুম থেকে জেগে", "titleAr": "أذكار الاستيقاظ", "icon": "Sunrise" },
+  { "id": "toilet", "titleEn": "Entering & Leaving Toilet", "titleBn": "টয়লেটে প্রবেশ ও বের হওয়া", "titleAr": "دخول الخلاء والخروج منه", "icon": "DoorOpen" },
+  { "id": "mosque", "titleEn": "Entering & Leaving Mosque", "titleBn": "মসজিদে প্রবেশ ও বের হওয়া", "titleAr": "دخول المسجد والخروج منه", "icon": "Landmark" },
+  { "id": "prayer", "titleEn": "Prayer (Ruku, Sujud & After Salah)", "titleBn": "সালাত ও সালাতের পর", "titleAr": "أذكار الصلاة", "icon": "Sparkles" },
+  { "id": "eating", "titleEn": "Before & After Eating", "titleBn": "খাবার শুরু ও শেষে", "titleAr": "الدعاء قبل الطعام وبعده", "icon": "Utensils" },
+  { "id": "home", "titleEn": "Entering & Leaving Home", "titleBn": "বাড়িতে প্রবেশ ও বের হওয়া", "titleAr": "دخول المنزل والخروج منه", "icon": "Home" },
+  { "id": "travel", "titleEn": "Travel Duas", "titleBn": "সফরের দোয়া", "titleAr": "دعاء السفر", "icon": "Plane" },
+  { "id": "rain", "titleEn": "Rain & Wind", "titleBn": "বৃষ্টি ও ঝড়ো হাওয়া", "titleAr": "أذكار المطر والرياح", "icon": "CloudRain" },
+  { "id": "illness", "titleEn": "Illness & Healing", "titleBn": "অসুস্থতা ও সুস্থতা", "titleAr": "المرض والشفاء", "icon": "HeartPulse" },
+  { "id": "distress", "titleEn": "Anxiety & Distress", "titleBn": "দুশ্চিন্তা ও বিপদের দোয়া", "titleAr": "دعاء الهم والحزن", "icon": "ShieldAlert" },
+  { "id": "forgiveness", "titleEn": "Forgiveness & Repentance", "titleBn": "ইস্তিগফার ও তাওবা", "titleAr": "الاستغفار والتوبة", "icon": "HeartHandshake" },
+  { "id": "family", "titleEn": "Parents & Family", "titleBn": "পিতা-মাতা ও পরিবার", "titleAr": "الوالدين والأهل", "icon": "Users" }
+]
