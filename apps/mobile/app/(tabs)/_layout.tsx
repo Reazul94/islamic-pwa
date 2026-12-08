@@ -3,14 +3,18 @@ import { TouchableOpacity } from 'react-native';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import MenuDrawer from '../../components/MenuDrawer';
+import { useMobileStore, MOBILE_THEMES } from '../../store/useMobileStore';
 
 export default function TabsLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { themeId, mode } = useMobileStore();
+  const palette = MOBILE_THEMES[themeId] || MOBILE_THEMES.emerald;
+  const isDark = mode === 'dark';
 
   const MenuButton = () => (
     <TouchableOpacity
       onPress={() => setMenuOpen(true)}
-      style={{ marginLeft: 14, padding: 4 }}
+      style={{ marginLeft: 14, padding: 6 }}
       accessibilityLabel="Open navigation menu"
     >
       <Ionicons name="menu" size={24} color="#ffffff" />
@@ -22,11 +26,11 @@ export default function TabsLayout() {
       <MenuDrawer visible={menuOpen} onClose={() => setMenuOpen(false)} />
       <Tabs
         screenOptions={{
-          tabBarActiveTintColor: '#059669',
-          tabBarInactiveTintColor: '#64748b',
+          tabBarActiveTintColor: palette.primary,
+          tabBarInactiveTintColor: isDark ? '#94a3b8' : '#64748b',
           tabBarStyle: {
-            backgroundColor: '#ffffff',
-            borderTopColor: '#e2e8f0',
+            backgroundColor: isDark ? '#0f172a' : '#ffffff',
+            borderTopColor: isDark ? '#1e293b' : '#e2e8f0',
             height: 64,
             paddingBottom: 8,
             paddingTop: 6,
@@ -35,7 +39,7 @@ export default function TabsLayout() {
             fontSize: 11,
             fontWeight: '700',
           },
-          headerStyle: { backgroundColor: '#065f46' },
+          headerStyle: { backgroundColor: palette.dark },
           headerTintColor: '#ffffff',
           headerTitleStyle: { fontWeight: '800' },
           headerLeft: () => <MenuButton />,
@@ -70,7 +74,7 @@ export default function TabsLayout() {
         <Tabs.Screen
           name="tools"
           options={{
-            title: 'Tools • Services',
+            title: 'Tools • Qibla',
             tabBarLabel: 'Tools',
             tabBarIcon: ({ color, size }) => <Ionicons name="compass" size={size} color={color} />,
           }}
