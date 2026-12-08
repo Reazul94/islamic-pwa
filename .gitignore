@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.expo/
+*.apk
+*.aab
+*.log
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/.cxx/
+.DS_Store
+Thumbs.db

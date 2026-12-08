@@ -1,0 +1,19 @@
+{
+  "name": "islamic-super-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Complete Offline-First Islamic Lifestyle Super App (Web PWA, Android & iOS)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build:web": "npm --workspace=apps/web run build",
+    "preview:web": "npm --workspace=apps/web run preview",
+    "deploy:web": "npm --workspace=apps/web run deploy",
+    "dev:mobile": "npm --workspace=apps/mobile start",
+    "test": "node --test packages/core/tests/*.test.mjs"
+  },
+  "license": "MIT"
+}

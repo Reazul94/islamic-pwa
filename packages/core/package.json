@@ -1,0 +1,9 @@
+{
+  "name": "@islamic/core",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "dependencies": {
+    "adhan": "^4.4.4"
+  }
+}

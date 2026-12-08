@@ -1,0 +1,282 @@
+{
+  "prophetStories": [
+    {
+      "id": "adam",
+      "title": "Prophet Adam (A.S.) - The First Man",
+      "targetAge": "Explorers (4-6)",
+      "storyText": "A long, long time ago, before there were houses, cars, or schools, Allah created the very first person. His name was Adam (A.S.). Allah shaped him from clay and blew life into him. Allah taught Adam the names of everything in the world, like the tall green trees, the singing birds, and the twinkling stars! Allah created a beautiful garden for Adam and his wife, Hawa (Eve), to live in. It was filled with delicious fruits and cool rivers. Allah told them they could eat anything they wanted, except the fruit of one special tree. But a naughty creature named Shaytan whispered to them and made them forget. They made a mistake and ate the fruit. They felt very sorry and made a special Dua: 'O Allah, we have made a mistake, please forgive us.' Allah, who is Al-Ghafur (The Forgiving), listened to their sincere Dua and forgave them! He sent them to earth to build a beautiful life and teach their children to love and obey Allah.",
+      "audioScript": "[Soft gentle wind sounds] 🌬️ In the beginning, Allah created the first man, Adam. [Angel choir style hums] ✨ Allah taught him the names of everything: trees, birds, stars! [Shaytan whispering sound] 🐍 Shaytan whispered, making them forget. [Thunder rumble] ⚡ They felt sorry. [Peaceful melody] 🌸 They prayed: 'O Allah, forgive us!' And Allah forgave them because He loves us.",
+      "audioUrl": "",
+      "moral": "Always say sorry to Allah and your parents when you make a mistake, because Allah loves to forgive!",
+      "quiz": [
+        {
+          "question": "Who was the very first man created by Allah?",
+          "options": ["Prophet Nuh", "Prophet Adam", "Prophet Ibrahim"],
+          "answer": 1
+        },
+        {
+          "question": "What did Adam (A.S.) do when he made a mistake?",
+          "options": ["He hid away", "He prayed to Allah for forgiveness", "He blamed others"],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "ibrahim",
+      "title": "Prophet Ibrahim (A.S.) - The Friend of Allah",
+      "targetAge": "Leaders (7-10)",
+      "storyText": "Prophet Ibrahim (A.S.) lived in a city where people worshiped statues made of stone. Even as a young boy, Ibrahim knew that stones couldn't hear, speak, or help anyone. He looked at the sky and asked: 'Could the bright star be my Lord?' But when it set, he said, 'I do not love things that set.' He looked at the glowing moon, and then the blazing sun, but they all disappeared at night. Ibrahim realized that the true Lord is the One who created the stars, the moon, the sun, and everything else! Ibrahim was very brave and told his people to worship only Allah. When the king threw Ibrahim into a giant fire because of his faith, Ibrahim prayed to Allah. Allah ordered the fire: 'O fire, be cool and safe for Ibrahim!' Miraculously, the fire turned into a cool, pleasant garden, and Ibrahim walked out completely safe. Because of his deep trust, Allah called him Khalilullah, which means the Friend of Allah.",
+      "audioScript": "[Crackling fire sounds] 🔥 The giant fire roared! [Brave hero melody] 🛡️ But Ibrahim trusted Allah completely. He prayed. [Whoosh of cool wind] 🍃 Allah commanded: 'O fire, be cool!' The hot flames turned into a gentle garden. [Birds chirping] 🐦 Ibrahim walked out smiling. He was safe!",
+      "audioUrl": "",
+      "moral": "Trust Allah completely, even when things look scary. He is always there to protect you.",
+      "quiz": [
+        {
+          "question": "What did Prophet Ibrahim (A.S.) realize when he looked at the sun, moon, and stars?",
+          "options": ["That the sun is the Lord", "That they all set, but Allah is always there", "That the moon is the Lord"],
+          "answer": 1
+        },
+        {
+          "question": "What did Allah command the fire to do?",
+          "options": ["Burn brighter", "Go out instantly", "Be cool and safe for Ibrahim"],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "muhammad",
+      "title": "Prophet Muhammad (PBUH) - The Kindest Heart",
+      "targetAge": "Seedlings (1-3)",
+      "storyText": "Prophet Muhammad (PBUH) was born in Makkah. He loved everyone, especially children! He was always smiling, talking softly, and playing with kids. He would carry them on his back like a camel and give them sweet dates. He taught us to be kind to animals, too! Once, he saw a tiny bird crying because someone took her babies. He asked the person to return the babies to their mother, making the bird very happy. Another time, he saw a thirsty dog and reminded everyone that helping animals brings us closer to Allah. He never spoke rudely, and always helped his family clean their house, sew their clothes, and milk the goats. He was so honest and kind that everyone in the city called him Al-Amin, which means the Trustworthy. He is the best role model for us to copy every day!",
+      "audioScript": "[Camel walking sounds] 🐫 Clip-clop, clip-clop. Prophet Muhammad rode through Makkah. [Children laughing] 🧒 He always smiled and hugged the kids. [Sweet flute music] 🎶 He taught us: 'Be kind to animals, be kind to parents, be kind to all!' [Bird chirping] 🐦 He was Al-Amin, the honest friend.",
+      "audioUrl": "",
+      "moral": "Smile, be honest, and be kind to everyone and every animal you see, just like our Prophet (PBUH)!",
+      "quiz": [
+        {
+          "question": "What title did the people of Makkah give to Prophet Muhammad (PBUH)?",
+          "options": ["Al-Amin (The Trustworthy)", "The Mighty King", "The Great Builder"],
+          "answer": 0
+        },
+        {
+          "question": "How did Prophet Muhammad (PBUH) treat animals?",
+          "options": ["He ignored them", "He treated them with love and kindness", "He chased them away"],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "quranModules": [
+    {
+      "surahId": "1",
+      "name": "Al-Fatihah",
+      "englishName": "The Opening",
+      "description": "The first Surah in the Quran, read in every single Salah! It teaches us to praise Allah and ask Him for guidance.",
+      "verses": [
+        {
+          "number": 1,
+          "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+          "transliteration": "Bismillaahir-Rahmaanir-Rahiim",
+          "translation": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+          "words": [
+            { "arabic": "بِسْمِ", "transliteration": "Bismi", "translation": "In the name of", "start": 0.0, "end": 1.2 },
+            { "arabic": "ٱللَّهِ", "transliteration": "llahi", "translation": "Allah", "start": 1.2, "end": 2.2 },
+            { "arabic": "ٱلرَّحْمَٰنِ", "transliteration": "r-Rahmaani", "translation": "the Entirely Merciful", "start": 2.2, "end": 4.0 },
+            { "arabic": "ٱلرَّحِيمِ", "transliteration": "r-Rahiim", "translation": "the Especially Merciful", "start": 4.0, "end": 5.8 }
+          ]
+        },
+        {
+          "number": 2,
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "transliteration": "Al-hamdu lillaahi Rabbil-`aalamiin",
+          "translation": "[All] praise is [due] to Allah, Lord of the worlds -",
+          "words": [
+            { "arabic": "ٱلْحَمْدُ", "transliteration": "Al-hamdu", "translation": "All praise", "start": 6.2, "end": 7.5 },
+            { "arabic": "لِلَّهِ", "transliteration": "lillaahi", "translation": "is due to Allah", "start": 7.5, "end": 8.5 },
+            { "arabic": "رَبِّ", "transliteration": "Rabbil", "translation": "Lord", "start": 8.5, "end": 9.5 },
+            { "arabic": "ٱلْعَٰلَمِينَ", "transliteration": "`aalamiin", "translation": "of the worlds", "start": 9.5, "end": 11.5 }
+          ]
+        },
+        {
+          "number": 3,
+          "arabic": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+          "transliteration": "Ar-Rahmaanir-Rahiim",
+          "translation": "The Entirely Merciful, the Especially Merciful,",
+          "words": [
+            { "arabic": "ٱلرَّحْمَٰنِ", "transliteration": "Ar-Rahmaani", "translation": "The Entirely Merciful", "start": 12.0, "end": 13.5 },
+            { "arabic": "ٱلرَّحِيمِ", "transliteration": "r-Rahiim", "translation": "the Especially Merciful", "start": 13.5, "end": 15.5 }
+          ]
+        },
+        {
+          "number": 4,
+          "arabic": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+          "transliteration": "Maaliki Yawmid-Diin",
+          "translation": "Sovereign of the Day of Recompense.",
+          "words": [
+            { "arabic": "مَٰلِكِ", "transliteration": "Maaliki", "translation": "Master / Owner", "start": 16.0, "end": 17.2 },
+            { "arabic": "يَوْمِ", "transliteration": "Yawmi", "translation": "of the Day", "start": 17.2, "end": 18.2 },
+            { "arabic": "ٱلدِّينِ", "transliteration": "d-Diin", "translation": "of Recompense", "start": 18.2, "end": 20.0 }
+          ]
+        },
+        {
+          "number": 5,
+          "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "transliteration": "Iyyaaka na`budu wa iyyaaka nasta`iin",
+          "translation": "It is You we worship and You we ask for help.",
+          "words": [
+            { "arabic": "إِيَّاكَ", "transliteration": "Iyyaaka", "translation": "You alone", "start": 20.5, "end": 21.8 },
+            { "arabic": "نَعْبُدُ", "transliteration": "na`budu", "translation": "we worship", "start": 21.8, "end": 23.0 },
+            { "arabic": "وَإِيَّاكَ", "transliteration": "wa iyyaaka", "translation": "and You alone", "start": 23.0, "end": 24.2 },
+            { "arabic": "نَسْتَعِينُ", "transliteration": "nasta`iin", "translation": "we ask for help", "start": 24.2, "end": 26.0 }
+          ]
+        },
+        {
+          "number": 6,
+          "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+          "transliteration": "Ihdinas-Siraatal-Mustaqiim",
+          "translation": "Guide us to the straight path -",
+          "words": [
+            { "arabic": "ٱهْدِنَا", "transliteration": "Ihdinaa", "translation": "Guide us", "start": 26.5, "end": 27.8 },
+            { "arabic": "ٱلصِّرَٰطَ", "transliteration": "s-Siraata", "translation": "to the path", "start": 27.8, "end": 29.0 },
+            { "arabic": "ٱلْمُسْتَقِيمَ", "transliteration": "l-Mustaqiim", "translation": "the straight", "start": 29.0, "end": 31.0 }
+          ]
+        },
+        {
+          "number": 7,
+          "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+          "transliteration": "Siraatal-laziina an`amta `alayhim ghayril-maghdoobi `alayhim wa lad-daalliin",
+          "translation": "The path of those upon whom You have bestowed favor, not of those who have earned [Your] anger or of those who are astray.",
+          "words": [
+            { "arabic": "صِرَٰطَ", "transliteration": "Siraata", "translation": "The path of", "start": 31.5, "end": 32.5 },
+            { "arabic": "ٱلَّذِينَ", "transliteration": "llaziina", "translation": "those whom", "start": 32.5, "end": 33.5 },
+            { "arabic": "أَنْعَمْتَ", "transliteration": "an`amta", "translation": "You favored", "start": 33.5, "end": 35.0 },
+            { "arabic": "عَلَيْهِمْ", "transliteration": "`alayhim", "translation": "upon them", "start": 35.0, "end": 36.2 },
+            { "arabic": "غَيْرِ", "transliteration": "ghayril", "translation": "not of", "start": 36.2, "end": 37.2 },
+            { "arabic": "ٱلْمَغْضُوبِ", "transliteration": "maghdoobi", "translation": "those who earned anger", "start": 37.2, "end": 39.0 },
+            { "arabic": "عَلَيْهِمْ", "transliteration": "`alayhim", "translation": "upon them", "start": 39.0, "end": 40.0 },
+            { "arabic": "وَلَا", "transliteration": "wa laa", "translation": "nor of", "start": 40.0, "end": 40.8 },
+            { "arabic": "ٱلضَّآلِّينَ", "transliteration": "d-daalliin", "translation": "those who go astray", "start": 40.8, "end": 44.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "surahId": "112",
+      "name": "Al-Ikhlas",
+      "englishName": "Sincerity",
+      "description": "A very short but powerful Surah that is equal to one-third of the entire Quran! It explains who Allah is.",
+      "verses": [
+        {
+          "number": 1,
+          "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "transliteration": "Qul Huwal-laahu Ahad",
+          "translation": "Say, 'He is Allah, [who is] One,",
+          "words": [
+            { "arabic": "قُلْ", "transliteration": "Qul", "translation": "Say", "start": 0.0, "end": 0.8 },
+            { "arabic": "هُوَ", "transliteration": "Huwa", "translation": "He is", "start": 0.8, "end": 1.5 },
+            { "arabic": "ٱللَّهُ", "transliteration": "llahu", "translation": "Allah", "start": 1.5, "end": 2.5 },
+            { "arabic": "أَحَدٌ", "transliteration": "Ahad", "translation": "One", "start": 2.5, "end": 4.0 }
+          ]
+        },
+        {
+          "number": 2,
+          "arabic": "ٱللَّهُ ٱلصَّمَدُ",
+          "transliteration": "Allaahus-Samad",
+          "translation": "Allah, the Eternal Refuge.",
+          "words": [
+            { "arabic": "ٱللَّهُ", "transliteration": "Allaahu", "translation": "Allah", "start": 4.5, "end": 5.8 },
+            { "arabic": "ٱلصَّمَدُ", "transliteration": "s-Samad", "translation": "the Self-Sufficient / Eternal", "start": 5.8, "end": 8.0 }
+          ]
+        },
+        {
+          "number": 3,
+          "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "transliteration": "Lam yalid wa lam yuulad",
+          "translation": "He neither begets nor is born,",
+          "words": [
+            { "arabic": "لَمْ", "transliteration": "Lam", "translation": "He does not", "start": 8.5, "end": 9.2 },
+            { "arabic": "يَلِدْ", "transliteration": "yalid", "translation": "give birth", "start": 9.2, "end": 10.5 },
+            { "arabic": "وَلَمْ", "transliteration": "wa lam", "translation": "nor is", "start": 10.5, "end": 11.5 },
+            { "arabic": "يُولَدْ", "transliteration": "yuulad", "translation": "born", "start": 11.5, "end": 13.0 }
+          ]
+        },
+        {
+          "number": 4,
+          "arabic": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ",
+          "transliteration": "Wa lam yakul-lahuu kufuwan ahad",
+          "translation": "Nor is there to Him any equivalent.'",
+          "words": [
+            { "arabic": "وَلَمْ", "transliteration": "Wa lam", "translation": "And not", "start": 13.5, "end": 14.5 },
+            { "arabic": "يَكُن", "transliteration": "yakun", "translation": "is", "start": 14.5, "end": 15.2 },
+            { "arabic": "لَّهُۥ", "transliteration": "lahuu", "translation": "for Him", "start": 15.2, "end": 16.0 },
+            { "arabic": "كُفُوًا", "transliteration": "kufuwan", "translation": "any equal", "start": 16.0, "end": 17.5 },
+            { "arabic": "أَحَدٌ", "transliteration": "ahad", "translation": "anyone", "start": 17.5, "end": 19.5 }
+          ]
+        }
+      ]
+    }
+  ],
+  "hadithModules": [
+    {
+      "id": "hadith-smiling",
+      "hadithText": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
+      "transliteration": "Tabassumuka fee wajhi akheeka laka sadaqah",
+      "translation": "Smiling in the face of your brother is charity for you.",
+      "source": "Sahih Jamia at-Tirmidhi (1956)",
+      "lesson": "Did you know that just making a warm, happy smile at your mom, dad, sister, or friends counts as giving charity? Charity is not just giving money; it is also sharing happiness. Every smile is a good deed (Hasanah) written in your book of deeds!",
+      "actionStep": "Action Challenge: Walk up to someone in your family right now, look them in the eyes, and give them your biggest, happiest smile! Notice how they smile back at you."
+    },
+    {
+      "id": "hadith-cleanliness",
+      "hadithText": "الطُّهُورُ شَطْرُ الإِيمَانِ",
+      "transliteration": "At-tuhuru shatrul-eemaan",
+      "translation": "Purity (cleanliness) is half of faith.",
+      "source": "Sahih Muslim (223)",
+      "lesson": "Allah loves things that are clean, pure, and fresh! Being clean means washing our hands, brushing our teeth, doing Wudu before prayer, and keeping our clothes tidy. It also means keeping our bedroom and play areas neat by putting away our toys.",
+      "actionStep": "Action Challenge: Find three toys or clothes on the floor and put them away in their correct place. Then wash your hands with soap, reciting 'Bismillah'!"
+    },
+    {
+      "id": "hadith-kindness",
+      "hadithText": "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+      "transliteration": "Laa yu'minu ahadukum hattaa yuhibba li-akheehi maa yuhibbu li-nafsihi",
+      "translation": "None of you believes until he loves for his brother what he loves for himself.",
+      "source": "Sahih al-Bukhari (13)",
+      "lesson": "True friendship and sharing mean wanting the best for others! If you have a delicious cookie, or a fun toy, or a comfortable seat, think about how nice it would be to share it. When we treat others the way we want to be treated, Allah fills our hearts with light.",
+      "actionStep": "Action Challenge: Next time you are playing a game or eating a snack with a friend or sibling, let them have the first turn or the first piece!"
+    }
+  ],
+  "modernScenarios": [
+    {
+      "id": "scenario-screen-time",
+      "title": "Amina and the Shared Tablet",
+      "description": "Amina's parents let her use the tablet for 30 minutes. Her younger brother Bilal wants to watch an Islamic educational cartoon with her, but Amina wants to play her game alone. Amina knows that Bilal only gets to watch cartoons for a little bit. What should Amina do?",
+      "options": [
+        {
+          "text": "Keep the tablet to herself and tell Bilal to go away.",
+          "isCorrect": false,
+          "feedback": "Oh no! Sharing brings blessings. Keeping it all to yourself makes Bilal sad and doesn't follow the Sunnah of sharing."
+        },
+        {
+          "text": "Prop up the tablet, sit together, and watch the cartoon together first, then play her game.",
+          "isCorrect": true,
+          "feedback": "Alhamdulillah! This is beautiful Akhlaq. Sharing screen time and watching together shows love and brings joy to your brother! Prophet Muhammad (PBUH) loved sharing."
+        }
+      ]
+    },
+    {
+      "id": "scenario-playground",
+      "title": "Zainab and the Lonely Girl",
+      "description": "Zainab is playing swing with her friends at the park. She notices a new girl, Hania, sitting alone on a bench looking very sad. Zainab wants to keep playing with her friends, but she remembers that Prophet Muhammad (PBUH) taught us to welcome others. What should Zainab do?",
+      "options": [
+        {
+          "text": "Ignore her and keep swinging. She doesn't know Hania anyway.",
+          "isCorrect": false,
+          "feedback": "Leaving someone lonely doesn't match the kind heart of a young Muslim. We should try to help others feel happy."
+        },
+        {
+          "text": "Run over to Hania, say 'Assalamu Alaikum' with a warm smile, and invite her to play on the swings with them.",
+          "isCorrect": true,
+          "feedback": "SubhanAllah! Beautiful choice. Welcoming Hania with Salaam and inviting her to play is a wonderful deed. You made a new friend and pleased Allah!"
+        }
+      ]
+    }
+  ]
+}
