@@ -1,192 +1,164 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, Bookmark, ChevronRight } from 'lucide-react';
-import { fetchHadithList } from '../utils/hadithService';
+import { ArrowLeft, Search, ChevronRight, BookOpen } from 'lucide-react';
+import { fetchHadithChapter, getBookChapters } from '../utils/hadithService';
 
 const HadithPage = () => {
   const navigate = useNavigate();
   const [selectedBook, setSelectedBook] = useState('bukhari');
+  const [selectedChapter, setSelectedChapter] = useState('1');
   const [hadiths, setHadiths] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(false);
 
   const books = [
-    { id: 'bukhari', name: 'Bukhari' },
-    { id: 'muslim', name: 'Muslim' },
-    { id: 'abudawud', name: 'Abu Dawud' },
-    { id: 'tirmidhi', name: 'Tirmidhi' },
-    { id: 'nasai', name: 'Nasai' },
-    { id: 'ibnmajah', name: 'Ibn Majah' }
+    { id: 'bukhari', name: 'Sahih Bukhari' },
+    { id: 'muslim', name: 'Sahih Muslim' },
+    { id: 'abudawud', name: 'Sunan Abu Dawud' },
+    { id: 'tirmidhi', name: 'Jami at-Tirmidhi' },
+    { id: 'nasai', name: 'Sunan an-Nasai' },
+    { id: 'ibnmajah', name: 'Sunan Ibn Majah' },
   ];
+
+  const chapters = useMemo(() => getBookChapters(selectedBook), [selectedBook]);
+
+  useEffect(() => {
+    if (chapters.length > 0 && !chapters.some((c) => c.id === selectedChapter)) {
+      setSelectedChapter(chapters[0].id);
+    }
+  }, [selectedBook, chapters]);
 
   useEffect(() => {
     setLoading(true);
-    fetchHadithList(selectedBook)
-      .then(list => setHadiths(list))
+    fetchHadithChapter(selectedBook, selectedChapter)
+      .then((list) => setHadiths(list))
       .finally(() => setLoading(false));
-  }, [selectedBook]);
+  }, [selectedBook, selectedChapter]);
 
-  // Group hadiths by chapter
-  const getGroupedHadiths = () => {
-    const filtered = hadiths.filter(
-      h => h.matn_en.toLowerCase().includes(searchQuery.toLowerCase()) || 
-           h.matn_bn.toLowerCase().includes(searchQuery.toLowerCase()) ||
-           h.chapter.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredHadiths = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return hadiths;
+    return hadiths.filter(
+      (h) =>
+        (h.matn_en || '').toLowerCase().includes(q) ||
+        (h.matn_bn || '').toLowerCase().includes(q) ||
+        (h.matn_ar || '').includes(searchQuery) ||
+        (h.isnaad || '').toLowerCase().includes(q)
     );
-    
-    return filtered.reduce((acc, h) => {
-      const ch = h.chapter || "General / Book Introduction";
-      if (!acc[ch]) acc[ch] = [];
-      acc[ch].push(h);
-      return acc;
-    }, {});
-  };
-
-  const grouped = getGroupedHadiths();
-  const chapters = Object.keys(grouped);
-
-  const handleScrollToChapter = (chapterName) => {
-    const id = `chapter-${chapterName.replace(/\s+/g, '-').toLowerCase()}`;
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  }, [hadiths, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-theme-bg text-theme-text p-4 pb-20 max-w-4xl mx-auto shadow-xl transition-colors duration-300 flex flex-col md:flex-row gap-6">
-      
-      {/* LEFT PANEL / SIDEBAR FOR CHAPTER INDEX (On Desktop) */}
-      <div className="w-full md:w-64 shrink-0 bg-theme-card border border-theme-border rounded-3xl p-4 h-fit md:sticky md:top-4 max-h-[85vh] overflow-y-auto">
+    <div className="min-h-screen bg-theme-secondary text-theme-text p-4 pb-20 max-w-6xl mx-auto transition-colors duration-300 flex flex-col md:flex-row gap-6">
+      {/* LEFT PANEL: BOOKS & ALL CHAPTERS */}
+      <div className="w-full md:w-72 shrink-0 bg-theme-card border border-theme-border rounded-3xl p-4 h-fit md:sticky md:top-16 max-h-[82vh] flex flex-col">
         <div className="flex items-center space-x-3 mb-4">
-          <button 
-            onClick={() => navigate('/')} 
+          <button
+            onClick={() => navigate('/')}
             className="p-1.5 bg-theme-secondary hover:bg-theme-primary-light rounded-full transition-all"
           >
             <ArrowLeft size={16} className="text-theme-primary" />
           </button>
-          <span className="font-extrabold text-sm tracking-tight">Hadith Books</span>
+          <span className="font-extrabold text-sm tracking-tight">Sihah Sittah (All Chapters)</span>
         </div>
 
-        {/* Book Grid */}
-        <div className="grid grid-cols-3 md:grid-cols-1 gap-2 mb-4">
-          {books.map(b => (
+        <div className="grid grid-cols-2 md:grid-cols-1 gap-1.5 mb-3">
+          {books.map((b) => (
             <button
               key={b.id}
               onClick={() => setSelectedBook(b.id)}
-              className={`py-2 px-3 rounded-xl text-[11px] font-bold text-center md:text-left transition-all ${selectedBook === b.id ? 'bg-theme-primary text-white' : 'bg-theme-secondary hover:bg-theme-primary-light text-theme-text'}`}
+              className={`py-2 px-3 rounded-xl text-[11px] font-bold text-left transition-all ${
+                selectedBook === b.id
+                  ? 'bg-theme-primary text-white shadow-sm'
+                  : 'bg-theme-secondary hover:bg-theme-primary-light text-theme-text'
+              }`}
             >
               {b.name}
             </button>
           ))}
         </div>
 
-        <hr className="border-theme-border my-3" />
+        <hr className="border-theme-border my-2" />
 
-        {/* Chapter Quick Scroll */}
-        <span className="text-[9px] uppercase tracking-wider font-extrabold text-theme-secondary block mb-2">Chapters index</span>
-        {loading ? (
-          <p className="text-[10px] text-theme-secondary">Loading...</p>
-        ) : (
-          <div className="space-y-1.5 max-h-48 md:max-h-none overflow-y-auto pr-1">
-            {chapters.map((ch, idx) => (
+        <span className="text-[10px] uppercase tracking-wider font-extrabold text-theme-secondary block mb-2">
+          Chapters ({chapters.length})
+        </span>
+        <div className="space-y-1 overflow-y-auto pr-1 flex-1 max-h-60 md:max-h-none">
+          {chapters.map((ch) => {
+            const active = ch.id === selectedChapter;
+            return (
               <button
-                key={idx}
-                onClick={() => handleScrollToChapter(ch)}
-                className="w-full text-left text-[11px] py-1.5 px-2 hover:bg-theme-secondary rounded-lg flex items-center justify-between text-theme-secondary hover:text-theme-primary transition-colors"
+                key={ch.id}
+                onClick={() => setSelectedChapter(ch.id)}
+                className={`w-full text-left text-[11px] py-1.5 px-2.5 rounded-xl flex items-center justify-between transition-colors ${
+                  active
+                    ? 'bg-theme-primary-light text-theme-primary font-extrabold'
+                    : 'text-theme-secondary hover:bg-theme-secondary hover:text-theme-text'
+                }`}
               >
-                <span className="truncate pr-1 font-semibold">{ch}</span>
-                <span className="flex items-center gap-1 shrink-0">
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-theme-primary-light text-theme-primary">
-                    {grouped[ch].length}
-                  </span>
-                  <ChevronRight size={10} />
+                <span className="truncate pr-2">
+                  {ch.id}. {ch.title}
                 </span>
+                <ChevronRight size={12} className="shrink-0" />
               </button>
-            ))}
-            {chapters.length === 0 && <p className="text-[10px] text-theme-secondary">No chapters</p>}
-          </div>
-        )}
+            );
+          })}
+        </div>
       </div>
 
-      {/* RIGHT CONTENT PANEL (Hadith list grouped by chapters) */}
-      <div className="flex-1 space-y-6">
+      {/* RIGHT PANEL: HADITHS IN SELECTED CHAPTER */}
+      <div className="flex-1 space-y-4">
         <div className="flex items-center bg-theme-card border border-theme-border rounded-2xl px-4 py-3 shadow-sm">
           <Search size={18} className="text-theme-secondary mr-2" />
-          <input 
-            type="text" 
-            placeholder="Search within this book..."
+          <input
+            type="text"
+            placeholder="Search within this chapter (English, Bengali, Arabic)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-transparent border-none outline-none text-sm w-full placeholder-theme-secondary text-theme-text"
+            className="bg-transparent border-none outline-none text-sm w-full text-theme-text"
           />
+          <span className="text-xs font-bold text-theme-primary shrink-0 ml-2">
+            {filteredHadiths.length} Hadiths
+          </span>
         </div>
 
         {loading ? (
-          <div className="text-center py-20 bg-theme-card rounded-3xl border border-theme-border shadow-sm">
-            <div className="w-9 h-9 border-4 border-theme-primary border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-            <p className="text-xs text-theme-secondary">Loading Hadith registry details...</p>
+          <div className="bg-theme-card border border-theme-border rounded-3xl p-8 text-center text-sm text-theme-secondary">
+            Loading all hadiths in Chapter {selectedChapter}...
           </div>
         ) : (
-          <div className="space-y-8">
-            {chapters.map((ch, idx) => (
-              <div 
-                key={idx} 
-                id={`chapter-${ch.replace(/\s+/g, '-').toLowerCase()}`}
-                className="scroll-mt-4 space-y-4"
+          <div className="space-y-4">
+            {filteredHadiths.map((h) => (
+              <div
+                key={h.id}
+                className="bg-theme-card border border-theme-border rounded-3xl p-5 shadow-sm space-y-3"
               >
-                {/* Chapter Heading Banner */}
-                <div className="bg-theme-primary-light border-l-4 border-theme-primary px-4 py-2.5 rounded-r-xl">
-                  <h3 className="font-extrabold text-xs text-theme-primary uppercase tracking-wide">
-                    {ch}
-                  </h3>
+                <div className="flex items-center justify-between text-xs font-extrabold text-theme-primary">
+                  <span className="flex items-center gap-1.5">
+                    <BookOpen size={14} /> {h.chapter}
+                  </span>
+                  <span>{h.isnaad}</span>
                 </div>
 
-                <div className="space-y-4">
-                  {grouped[ch].map((hadith) => (
-                    <div 
-                      key={hadith.id}
-                      className="bg-theme-card p-5 rounded-3xl border border-theme-border shadow-sm space-y-4"
-                    >
-                      <div className="flex justify-between items-center text-[10px] text-theme-secondary border-b border-theme-border pb-2.5">
-                        <span className="font-bold">{hadith.book}</span>
-                        <span className="font-medium">Chapter: {hadith.chapter}</span>
-                      </div>
+                {h.matn_ar && (
+                  <p className="text-xl leading-loose font-arabic text-right text-theme-primary py-1">
+                    {h.matn_ar}
+                  </p>
+                )}
 
-                      {/* Isnaad */}
-                      <div className="bg-theme-secondary p-3 rounded-2xl text-[11px] leading-relaxed">
-                        <span className="text-[9px] text-theme-primary font-extrabold uppercase block mb-1">Chain of Narration (Isnaad)</span>
-                        <p className="text-theme-text font-semibold">{hadith.isnaad}</p>
-                        <p className="text-theme-secondary text-[10px] mt-0.5 font-medium">({hadith.bengali_isnaad})</p>
-                      </div>
+                {h.matn_bn && (
+                  <p className="text-sm font-semibold text-theme-text leading-relaxed border-t border-theme-border pt-3">
+                    {h.matn_bn}
+                  </p>
+                )}
 
-                      {/* Matn */}
-                      <p className="text-right text-2xl font-arabic leading-loose tracking-wide text-theme-text">
-                        {hadith.matn_ar}
-                      </p>
-
-                      <div className="space-y-2 border-t border-theme-border pt-3 text-xs leading-relaxed">
-                        <p className="text-theme-text">
-                          <strong className="text-theme-primary">Bengali:</strong> {hadith.matn_bn}
-                        </p>
-                        <p className="text-theme-secondary italic">
-                          <strong>English:</strong> {hadith.matn_en}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                {h.matn_en && (
+                  <p className="text-xs text-theme-secondary italic leading-relaxed">{h.matn_en}</p>
+                )}
               </div>
             ))}
-            {chapters.length === 0 && (
-              <div className="text-center py-10 bg-theme-card border border-theme-border rounded-3xl">
-                <p className="text-sm text-theme-secondary">No Hadiths found.</p>
-              </div>
-            )}
           </div>
         )}
       </div>
-
     </div>
   );
 };

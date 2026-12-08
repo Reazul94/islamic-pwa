@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Search, Bookmark, CheckCircle2, RotateCcw, Shield } from 'lucide-react';
 import categories from '../../../../packages/data/hisnul-muslim/categories.json';
 import duas from '../../../../packages/data/hisnul-muslim/duas.json';
+import adhkarFull from '../../../../packages/data/hisnul-muslim/adhkar-full.json';
 import { useSettingsStore } from '../store/settingsStore';
 
 export default function HisnulMuslimPage() {
   const navigate = useNavigate();
   const { language } = useSettingsStore();
+  const [modeTab, setModeTab] = useState('curated'); // curated | all132
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedFullCat, setSelectedFullCat] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [counts, setCounts] = useState({});
   const [bookmarks, setBookmarks] = useState(() => {
@@ -76,7 +79,75 @@ export default function HisnulMuslimPage() {
         </div>
       </header>
 
-      <div className="p-4 space-y-5">
+      <div className="max-w-5xl mx-auto p-4 space-y-5">
+        {/* Switch between Daily BN/EN/AR and All 132 Chapters */}
+        <div className="flex gap-2">
+          <button
+            onClick={() => setModeTab('curated')}
+            className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+              modeTab === 'curated'
+                ? 'bg-theme-primary text-white shadow'
+                : 'bg-theme-card border border-theme-border text-theme-secondary'
+            }`}
+          >
+            {language === 'en' ? 'Daily Duas (BN / EN / AR)' : 'দৈনিক দোয়া (বাংলা ও ইংরেজিসহ)'}
+          </button>
+          <button
+            onClick={() => setModeTab('all132')}
+            className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+              modeTab === 'all132'
+                ? 'bg-theme-primary text-white shadow'
+                : 'bg-theme-card border border-theme-border text-theme-secondary'
+            }`}
+          >
+            {language === 'en' ? 'All 132 Chapters (267 Duas)' : 'সম্পূর্ণ হিসনুল মুসলিম (১৩২ অধ্যায় / ২৬৭ দোয়া)'}
+          </button>
+        </div>
+
+        {modeTab === 'all132' ? (
+          <div className="space-y-4">
+            <div className="flex gap-2 overflow-x-auto pb-2">
+              {adhkarFull.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => setSelectedFullCat(c.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                    selectedFullCat === c.id
+                      ? 'bg-theme-primary text-white shadow'
+                      : 'bg-theme-card border border-theme-border text-theme-secondary'
+                  }`}
+                >
+                  {c.id}. {c.category}
+                </button>
+              ))}
+            </div>
+            {(adhkarFull.find((c) => c.id === selectedFullCat)?.array || []).map((item) => {
+              const key = `full-${selectedFullCat}-${item.id}`;
+              const current = counts[key] || 0;
+              const target = Number(item.count) || 1;
+              const isDone = current >= target;
+              return (
+                <div key={key} className="bg-theme-card border border-theme-border rounded-3xl p-5 space-y-3 shadow-sm">
+                  <p className="text-xl leading-loose text-right text-theme-primary font-arabic">{item.text}</p>
+                  <div className="flex items-center justify-between pt-2 border-t border-theme-border">
+                    <span className="text-[11px] font-bold text-theme-secondary">
+                      {adhkarFull.find((c) => c.id === selectedFullCat)?.category}
+                    </span>
+                    <button
+                      onClick={() => incrementCount(key, target)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
+                        isDone ? 'bg-emerald-600 text-white' : 'bg-theme-primary text-white'
+                      }`}
+                    >
+                      {current} / {target}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <>
         {/* Search */}
         <div className="relative">
           <Search size={16} className="absolute left-3.5 top-3 text-theme-secondary" />
@@ -191,6 +262,8 @@ export default function HisnulMuslimPage() {
             );
           })}
         </div>
+          </>
+        )}
       </div>
     </div>
   );
